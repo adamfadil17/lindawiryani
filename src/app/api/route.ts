@@ -1,0 +1,15 @@
+import { NextRequest, NextResponse } from "next/server";
+
+export async function GET() {
+  return NextResponse.json({
+    message: `API is working and Config is Loaded with message "${process.env.NEXT_PUBLIC_TEST_CONFIG}"!`,
+    success: true,
+    timestamp: new Date().toISOString(),
+  });
+}
+
+export async function POST(request: NextRequest) {
+  const body = await request.json();
+
+  return NextResponse.json({ message: "POST received successfully", data: body, success: true });
+}
