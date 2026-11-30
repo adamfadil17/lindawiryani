@@ -52,8 +52,8 @@ export default function Page() {
             className="object-cover object-center"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/42 via-black/18 to-black/28" />
-          <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-primary/20 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-b from-black/42 via-black/18 to-black/28" />
+          <div className="absolute inset-0 bg-linear-to-t from-primary/60 via-primary/20 to-transparent" />
         </div>
 
         <motion.div
@@ -62,10 +62,7 @@ export default function Page() {
           animate="visible"
           variants={staggerContainer}
         >
-          <motion.p
-            variants={fadeInUp}
-            className="text-white tracking-[0.3em] uppercase mb-5"
-          >
+          <motion.p variants={fadeInUp} className="text-white tracking-[0.3em] uppercase mb-5">
             {t("heroKicker")}
           </motion.p>
           <motion.h1
@@ -75,16 +72,10 @@ export default function Page() {
             {t("heroTitle1")} <br />
             <span> {t("heroTitle2")}</span>
           </motion.h1>
-          <motion.p
-            variants={fadeInUp}
-            className="mt-6 text-white/90 max-w-xl leading-relaxed"
-          >
+          <motion.p variants={fadeInUp} className="mt-6 text-white/90 max-w-xl leading-relaxed">
             {t("heroSubtitle")}
           </motion.p>
-          <motion.div
-            variants={fadeInUp}
-            className="mt-10 flex flex-wrap gap-4"
-          >
+          <motion.div variants={fadeInUp} className="mt-10 flex flex-wrap gap-4">
             <Link href="#wedding-themes-section">
               <button className="border border-white text-white font-semibold px-8 py-3 text-sm tracking-widest hover:bg-white/10 hover:cursor-pointer transition-colors duration-300">
                 {t("ctaPlan")}
@@ -99,12 +90,11 @@ export default function Page() {
         </motion.div>
       </section>
 
+      <div className="text-3xl md:text-4xl lg:text-5xl font-semibold text-center my-10">I want to see changes for testing</div>
+
       <AboutUs />
 
-      <WeddingThemesSection
-        isMobile={isMobile}
-        onExploreVenue={handleExploreVenueFromTheme}
-      />
+      <WeddingThemesSection isMobile={isMobile} onExploreVenue={handleExploreVenueFromTheme} />
 
       <VenuesSection
         isMobile={isMobile}
@@ -126,9 +116,7 @@ export default function Page() {
       >
         <div className="container mx-auto px-4 sm:px-8 md:px-16 lg:px-24">
           <motion.div variants={fadeInUp} className="mb-14 lg:mb-20">
-            <p className="text-primary tracking-[0.25em] uppercase mb-3">
-              {t("reviewsKicker")}
-            </p>
+            <p className="text-primary tracking-[0.25em] uppercase mb-3">{t("reviewsKicker")}</p>
             <div className="grid lg:grid-cols-12 gap-8">
               <div className="lg:col-span-5">
                 <h2 className="text-3xl md:text-4xl lg:text-5xl text-primary font-semibold leading-tight">
@@ -138,17 +126,12 @@ export default function Page() {
                 </h2>
               </div>
               <div className="lg:col-span-7 flex items-end">
-                <p className="text-foreground leading-relaxed text-justify">
-                  {t("reviewsIntro")}
-                </p>
+                <p className="text-foreground leading-relaxed text-justify">{t("reviewsIntro")}</p>
               </div>
             </div>
           </motion.div>
 
-          <motion.div
-            variants={fadeInUp}
-            className="hidden lg:block overflow-hidden"
-          >
+          <motion.div variants={fadeInUp} className="hidden lg:block overflow-hidden">
             <motion.div
               className="flex gap-6"
               animate={{
@@ -157,25 +140,14 @@ export default function Page() {
               transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
             >
               {reviews.map((review, index) => (
-                <div
-                  key={index}
-                  className="min-w-[calc(33.333%-11px)] bg-primary p-8 flex flex-col justify-between"
-                >
+                <div key={index} className="min-w-[calc(33.333%-11px)] bg-primary p-8 flex flex-col justify-between">
                   <div>
-                    <span className="text-5xl text-white/90 font-serif leading-none select-none">
-                      &quot;
-                    </span>
-                    <p className="text-white leading-relaxed italic mt-2 text-justify">
-                      {review.quote}
-                    </p>
+                    <span className="text-5xl text-white/90 font-serif leading-none select-none">&quot;</span>
+                    <p className="text-white leading-relaxed italic mt-2 text-justify">{review.quote}</p>
                   </div>
                   <div className="mt-8 pt-6 border-t border-white/10">
-                    <p className="text-white font-semibold text-sm tracking-wide">
-                      {review.couple}
-                    </p>
-                    <p className="text-white/90 text-xs tracking-widest uppercase mt-1">
-                      {t("coupleFrom", { origin: review.origin })}
-                    </p>
+                    <p className="text-white font-semibold text-sm tracking-wide">{review.couple}</p>
+                    <p className="text-white/90 text-xs tracking-widest uppercase mt-1">{t("coupleFrom", { origin: review.origin })}</p>
                   </div>
                 </div>
               ))}
@@ -193,20 +165,12 @@ export default function Page() {
                 className="bg-primary p-8 flex flex-col justify-between"
               >
                 <div>
-                  <span className="text-5xl text-white/90 font-serif leading-none select-none">
-                    &quot;
-                  </span>
-                  <p className="text-white leading-relaxed italic mt-2 text-justify">
-                    {reviews[reviewSlide].quote}
-                  </p>
+                  <span className="text-5xl text-white/90 font-serif leading-none select-none">&quot;</span>
+                  <p className="text-white leading-relaxed italic mt-2 text-justify">{reviews[reviewSlide].quote}</p>
                 </div>
                 <div className="mt-8 pt-6 border-t border-white/10">
-                  <p className="text-white font-semibold text-sm tracking-wide">
-                    {reviews[reviewSlide].couple}
-                  </p>
-                  <p className="text-white/90 text-xs tracking-widest uppercase mt-1">
-                    {reviews[reviewSlide].origin}
-                  </p>
+                  <p className="text-white font-semibold text-sm tracking-wide">{reviews[reviewSlide].couple}</p>
+                  <p className="text-white/90 text-xs tracking-widest uppercase mt-1">{reviews[reviewSlide].origin}</p>
                 </div>
               </motion.div>
             </AnimatePresence>
@@ -219,9 +183,7 @@ export default function Page() {
                   key={i}
                   onClick={() => setReviewSlide(i)}
                   className={`h-2 rounded-full transition-all hover:cursor-pointer ${
-                    reviewSlide === i
-                      ? "bg-primary w-8"
-                      : "bg-primary/30 w-2 hover:bg-primary/60"
+                    reviewSlide === i ? "bg-primary w-8" : "bg-primary/30 w-2 hover:bg-primary/60"
                   }`}
                 />
               ))}
@@ -236,11 +198,7 @@ export default function Page() {
                 <ArrowLeft className="w-4 h-4 text-primary group-hover:text-white transition-colors" />
               </button>
               <button
-                onClick={() =>
-                  setReviewSlide((p) =>
-                    Math.min(p + 1, reviews.length - DESKTOP_CARDS),
-                  )
-                }
+                onClick={() => setReviewSlide((p) => Math.min(p + 1, reviews.length - DESKTOP_CARDS))}
                 disabled={reviewSlide >= reviews.length - DESKTOP_CARDS}
                 className="w-10 h-10 border border-primary/40 flex items-center justify-center hover:bg-primary hover:border-primary group transition-all duration-300 disabled:opacity-30 disabled:cursor-not-allowed hover:cursor-pointer"
               >
